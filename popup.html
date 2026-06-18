@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="popup.css" />
+    <title>Kick Auto Chatter</title>
+  </head>
+  <body>
+    <header>
+      <span class="dot" id="statusDot"></span>
+      <h1>Kick Auto Chatter</h1>
+    </header>
+
+    <label for="username">Channel</label>
+    <input
+      id="username"
+      type="text"
+      placeholder="iceposeidon"
+      autocomplete="off"
+    />
+
+    <div class="modes">
+      <button class="mode active" data-mode="random">Random</button>
+      <button class="mode" data-mode="spamalong">Spam-along</button>
+    </div>
+
+    <!-- ===== Random mode ===== -->
+    <section id="panel-random">
+      <label for="messages">Messages <small>(one per line)</small></label>
+      <textarea
+        id="messages"
+        rows="5"
+        placeholder="lmao&#10;W stream&#10;gg"
+      ></textarea>
+      <div class="hint" id="odds"></div>
+
+      <div class="row">
+        <div class="col">
+          <label for="interval">Every (seconds)</label>
+          <input id="interval" type="number" min="1" value="30" />
+        </div>
+        <div class="col checkbox">
+          <label
+            ><input id="jitter" type="checkbox" /> Randomize timing (±20%)</label
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Spam-along mode ===== -->
+    <section id="panel-spamalong" hidden>
+      <p class="hint">
+        Watches chat and joins in when lots of people spam the same emote or
+        short word. Plain words only qualify if they're short.
+      </p>
+      <div class="row">
+        <div class="col">
+          <label for="spamMinCount">Join after copies</label>
+          <input id="spamMinCount" type="number" min="2" value="5" />
+        </div>
+        <div class="col">
+          <label for="spamMinSenders">From users</label>
+          <input id="spamMinSenders" type="number" min="1" value="3" />
+        </div>
+      </div>
+      <div class="row">
+        <div class="col">
+          <label for="spamWindowSeconds">Window (s)</label>
+          <input id="spamWindowSeconds" type="number" min="2" value="8" />
+        </div>
+        <div class="col">
+          <label for="spamMaxWordLen">Max word len</label>
+          <input id="spamMaxWordLen" type="number" min="1" value="5" />
+        </div>
+        <div class="col">
+          <label for="spamCooldownSeconds">Cooldown (s)</label>
+          <input id="spamCooldownSeconds" type="number" min="1" value="20" />
+        </div>
+      </div>
+    </section>
+
+    <button id="toggle" class="primary">Start</button>
+    <button id="testBtn" class="secondary">Send one now</button>
+
+    <div class="status">
+      <div><span>Auth token</span><b id="tokenState">—</b></div>
+      <div><span>Chatroom id</span><b id="chatroomState">—</b></div>
+      <div><span>Chat rate</span><b id="rateState">0 msg/s</b></div>
+      <div><span>Sent</span><b id="sentState">0</b></div>
+      <div><span>Confirmed</span><b id="confirmedState">0</b></div>
+      <div><span>Last sent</span><b id="lastState">—</b></div>
+      <div id="joinRow" hidden><span>Last joined</span><b id="joinState">—</b></div>
+      <div class="err" id="errState"></div>
+    </div>
+
+    <p class="footnote" id="tokenHint">
+      Tip: open <b>kick.com</b> while logged in once so the extension can grab
+      your auth token.
+    </p>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

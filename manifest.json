@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Kick Auto Chatter",
+  "version": "1.0.0",
+  "description": "Send randomized chat messages to a Kick.com channel on a configurable timer, using your own session.",
+  "permissions": [
+    "storage",
+    "cookies",
+    "webRequest",
+    "alarms",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "host_permissions": [
+    "https://kick.com/*",
+    "https://*.kick.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Kick Auto Chatter"
+  }
+}
